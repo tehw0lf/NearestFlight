@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: NearestFlight
+## Notes: Shows the nearest flight masters, with distance and direction, on the world map.
+## Notes-deDE: Zeigt auf der Weltkarte die nächsten Flugmeister mit Abstand und Richtung.
+## Author: tehw0lf
+## Version: 0.1.0
+## SavedVariables: NearestFlightDB
+## SavedVariablesPerCharacter: NearestFlightCharDB
+## X-Category: Map
+
+Config.lua
+Distance.lua
+Data.lua
+WorldMap.lua
+Options.lua
+Core.lua

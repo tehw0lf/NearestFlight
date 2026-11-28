@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# A newer push to the same ref makes an in-flight pull request run obsolete.
+# Runs on main are left to finish, so a release is never cut off halfway.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build_and_publish:
+    uses: tehw0lf/workflows/.github/workflows/build-test-publish.yml@main
+    # GitHub checks the permissions of the whole call tree before the run
+    # starts, including jobs that are skipped for a Lua addon.
+    permissions:
+      actions: write
+      attestations: write
+      contents: write
+      id-token: write
+      issues: write
+      packages: write
+      pull-requests: write
+      security-events: write
+    with:
+      # Lua is provisioned as a toolchain; `bash` stays the dispatcher, since the
+      # tool input is prefixed onto every script command.
+      tool: bash
+      enable_lua: true
+      # WoW runs Lua 5.1. A newer interpreter accepts syntax the game rejects.
+      lua_version: "5.1.5"
+      test: "./test/run.sh"
+      # The same script on pull requests and main, so packaging is exercised
+      # before a release depends on it. Only a push to main publishes.
+      build_branch: "./build.sh"
+      build_main: "./build.sh"
+      artifact_path: "dist"
+      publish_github_release: true
